@@ -24,6 +24,7 @@
   "scripts": {
     "docs": "typedoc src/index.ts",
     "format": "eslint . --fix",
+    "generate": "node scripts/generate-api-surface.mjs && prettier --write src/generated",
     "lint": "eslint .",
     "prepack": "npm run typecheck && rm -rf dist && rollup -c",
     "test": "jest src/*",

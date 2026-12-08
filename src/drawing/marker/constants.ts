@@ -15,6 +15,6 @@
  */
 
 export enum Animation {
-  BOUNCE = 0,
-  DROP = 1,
+  BOUNCE = 1,
+  DROP = 2,
 }

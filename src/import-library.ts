@@ -1,202 +1,32 @@
-export const importLibrary = jest.fn(async (name: string) => {
-  switch (name) {
-    case "core": {
-      const {
-        ControlPosition,
-        event,
-        LatLng,
-        LatLngAltitude,
-        LatLngBounds,
-        MapsNetworkError,
-        MapsNetworkErrorEndpoint,
-        MapsRequestError,
-        MapsServerError,
-        MVCArray,
-        MVCObject,
-        Point,
-        Settings,
-        Size,
-        SymbolPath,
-        UnitSystem,
-      } = google.maps;
+/**
+ * Copyright 2022 Google LLC. All Rights Reserved.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
-      return {
-        ControlPosition,
-        event,
-        LatLng,
-        LatLngAltitude,
-        LatLngBounds,
-        MapsNetworkError,
-        MapsNetworkErrorEndpoint,
-        MapsRequestError,
-        MapsServerError,
-        MVCArray,
-        MVCObject,
-        Point,
-        Settings,
-        Size,
-        SymbolPath,
-        UnitSystem,
-      } as google.maps.CoreLibrary;
-    }
+import { getLibrary } from "./generated-mocks";
 
-    case "maps": {
-      const {
-        BicyclingLayer,
-        Circle,
-        Data,
-        FeatureType,
-        GroundOverlay,
-        ImageMapType,
-        InfoWindow,
-        KmlLayer,
-        KmlLayerStatus,
-        Map,
-        MapTypeControlStyle,
-        MapTypeId,
-        MapTypeRegistry,
-        MaxZoomService,
-        MaxZoomStatus,
-        OverlayView,
-        Polygon,
-        Polyline,
-        Rectangle,
-        RenderingType,
-        StrokePosition,
-        StyledMapType,
-        TrafficLayer,
-        TransitLayer,
-        WebGLOverlayView,
-      } = google.maps;
-
-      return {
-        BicyclingLayer,
-        Circle,
-        Data,
-        FeatureType,
-        GroundOverlay,
-        ImageMapType,
-        InfoWindow,
-        KmlLayer,
-        KmlLayerStatus,
-        Map,
-        MapTypeControlStyle,
-        MapTypeId,
-        MapTypeRegistry,
-        MaxZoomService,
-        MaxZoomStatus,
-        OverlayView,
-        Polygon,
-        Polyline,
-        Rectangle,
-        RenderingType,
-        StrokePosition,
-        StyledMapType,
-        TrafficLayer,
-        TransitLayer,
-        WebGLOverlayView,
-      } as google.maps.MapsLibrary;
-    }
-    case "places":
-      return google.maps.places as google.maps.PlacesLibrary;
-    case "geocoding": {
-      const { Geocoder, GeocoderLocationType, GeocoderStatus } = google.maps;
-      return {
-        Geocoder,
-        GeocoderLocationType,
-        GeocoderStatus,
-      } as google.maps.GeocodingLibrary;
-    }
-    case "routes": {
-      const {
-        DirectionsRenderer,
-        DirectionsService,
-        DirectionsStatus,
-        DistanceMatrixElementStatus,
-        DistanceMatrixService,
-        DistanceMatrixStatus,
-        TrafficModel,
-        TransitMode,
-        TransitRoutePreference,
-        TravelMode,
-        VehicleType,
-      } = google.maps;
-
-      return {
-        DirectionsRenderer,
-        DirectionsService,
-        DirectionsStatus,
-        DistanceMatrixElementStatus,
-        DistanceMatrixService,
-        DistanceMatrixStatus,
-        TrafficModel,
-        TransitMode,
-        TransitRoutePreference,
-        TravelMode,
-        VehicleType,
-      } as google.maps.RoutesLibrary;
-    }
-    case "marker": {
-      const {
-        Animation,
-        CollisionBehavior,
-        Marker,
-        marker: { AdvancedMarkerClickEvent, AdvancedMarkerElement, PinElement },
-      } = google.maps;
-
-      return {
-        AdvancedMarkerClickEvent,
-        AdvancedMarkerElement,
-        Animation,
-        CollisionBehavior,
-        Marker,
-        PinElement,
-      } as google.maps.MarkerLibrary;
-    }
-    case "geometry": {
-      return google.maps.geometry as google.maps.GeometryLibrary;
-    }
-    case "elevation": {
-      const { ElevationService, ElevationStatus } = google.maps;
-
-      return {
-        ElevationService,
-        ElevationStatus,
-      } as google.maps.ElevationLibrary;
-    }
-    case "streetView": {
-      const {
-        InfoWindow,
-        OverlayView,
-        StreetViewCoverageLayer,
-        StreetViewPanorama,
-        StreetViewPreference,
-        StreetViewService,
-        StreetViewSource,
-        StreetViewStatus,
-      } = google.maps;
-
-      return {
-        InfoWindow,
-        OverlayView,
-        StreetViewCoverageLayer,
-        StreetViewPanorama,
-        StreetViewPreference,
-        StreetViewService,
-        StreetViewSource,
-        StreetViewStatus,
-      } as google.maps.StreetViewLibrary;
-    }
-    case "journeySharing": {
-      return google.maps.journeySharing as google.maps.JourneySharingLibrary;
-    }
-    case "drawing": {
-      return google.maps.drawing as google.maps.DrawingLibrary;
-    }
-    case "visualization": {
-      return google.maps.visualization as google.maps.VisualizationLibrary;
-    }
+/**
+ * Mock for `google.maps.importLibrary()`. The returned library contains the
+ * values that are currently set on the global `google.maps` namespace, so
+ * replacing e.g. `google.maps.Map` in a test also changes the result of
+ * `importLibrary("maps")`.
+ */
+export const importLibrary = jest.fn(async (name: string): Promise<any> => {
+  const library = getLibrary(google.maps, name);
+  if (library === undefined) {
+    throw new TypeError(`unknown library name: ${name}`);
   }
 
-  throw new TypeError(`unknown library name: ${name}`);
+  return library;
 });

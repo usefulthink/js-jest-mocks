@@ -321,6 +321,33 @@ beforeEach(() => {
 });
 ```
 
+### API coverage
+
+Classes like `Map`, `Marker` or `LatLng` have hand-written mocks with sensible
+return values. Everything else that is declared in `@types/google.maps`
+(every enum, class, custom element and namespace function) is mocked
+automatically:
+
+- enums have their real values (e.g. `google.maps.TravelMode.DRIVING`),
+- every method of a class is a `jest.fn()`, constructor options that are passed
+  as an object are set on the instance, and instances are recorded in
+  `mockInstances`,
+- custom elements are registered under their real tag names (e.g. `gmp-map`,
+  `gmp-place-autocomplete`),
+- functions like `google.maps.geometry.spherical.computeDistanceBetween` are
+  `jest.fn()`,
+- `google.maps.importLibrary()` returns every member of the requested library.
+
+```ts
+const { Place } = await google.maps.importLibrary("places");
+const place = new Place({ id: "some-place-id" });
+
+jest.mocked(place.fetchFields).mockResolvedValue({ place });
+```
+
+The list of mocked APIs is generated from `@types/google.maps`. After updating
+that dependency, run `npm run generate`.
+
 ## Contributing
 
 Contributions are welcome and encouraged! If you'd like to contribute, send us a [pull request] and refer to our [code of conduct] and [contributing guide].

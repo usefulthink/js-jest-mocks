@@ -64,6 +64,7 @@ import { FeatureLayer } from "./maps/maps/featurelayer";
 import { event } from "./maps/event/event";
 import { mockInstances } from "./registry";
 import { Animation } from "./drawing/marker/constants";
+import { addGeneratedMocks } from "./generated-mocks";
 
 const initialize = function (): void {
   mockInstances.clearAll();
@@ -120,12 +121,11 @@ const initialize = function (): void {
         AdvancedMarkerElement,
       },
       FeatureLayer,
-      drawing: {}, // FIXME: missing implementation (#521)
-      geometry: {}, // FIXME: missing implementation (#299)
-      journeySharing: {}, // FIXME: missing implementation
-      visualization: {}, // FIXME: missing implementation
     },
   };
+
+  // everything not covered by the hand-written mocks above
+  addGeneratedMocks((global as any).google.maps);
 };
 
 export {

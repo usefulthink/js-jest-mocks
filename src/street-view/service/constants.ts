@@ -21,6 +21,7 @@ export enum StreetViewPreference {
 
 export enum StreetViewSource {
   DEFAULT = "default",
+  GOOGLE = "google",
   OUTDOOR = "outdoor",
 }
 

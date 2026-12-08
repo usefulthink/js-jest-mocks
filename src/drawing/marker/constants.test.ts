@@ -19,7 +19,7 @@ import { initialize } from "../../index";
 test("animation constants", () => {
   initialize();
   expect(google.maps.Animation).toMatchObject({
-    BOUNCE: 0,
-    DROP: 1,
+    BOUNCE: 1,
+    DROP: 2,
   });
 });

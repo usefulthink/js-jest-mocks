@@ -42,6 +42,9 @@ jobs:
       - name: Run typecheck
         run: npm run typecheck
 
+      - name: Check generated API surface is up to date
+        run: npm run generate && git diff --exit-code src/generated
+
       - name: Run Unit Tests
         run: npm test
 
